@@ -1,0 +1,16 @@
+build/
+*.exe
+*.o
+*.obj
+
+*.a
+*.lib
+*.dll
+
+*.tmp
+*,bak
+*~
+
+.vscode/
+Thumbs.db
+.DS_Store
