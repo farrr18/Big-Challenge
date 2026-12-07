@@ -3,6 +3,6 @@
 
 #include "data.h"
 
-void sort_database(WordDatabse *database);
+void sort_database(WordDatabase *database);
 
 #endif
