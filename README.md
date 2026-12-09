@@ -4,6 +4,15 @@ Project akhir mata kuliah **Pemrograman** — Universitas Syiah Kuala, Semester 
 
 ---
 
+## The Team
+
+Proyek ini dikerjakan bersama dengan pembagian tugas sebagai berikut:
+
+| No. | Nama Anggota | Pembagian Tugas |
+|:---:|---|---|
+| 1. | **Muhammad Azfar Syukri (260810701100035)** | Struktur data, pembacaan file teks, pemrosesan kata, perhitungan frekuensi, sorting, dan integrasi program utama. |
+| 2. | **Cut Riska Dewi (260810701100057)** | Implementasi penyimpanan dan pembacaan file binary, fitur display, serta fitur pencarian kata (search). |
+
 ## About the Project
 
 Big Challenge adalah program berbasis bahasa C yang dibuat untuk membaca dan mengolah data teks dalam jumlah besar.
@@ -169,14 +178,5 @@ Teknologi dan konsep yang digunakan dalam proyek ini:
 - `ctype.h` — Character processing.
 - `Makefile` — Build automation.
 - Git & GitHub — Version control dan kolaborasi.
-
-## The Team
-
-Proyek ini dikerjakan bersama dengan pembagian tugas sebagai berikut:
-
-| No. | Nama Anggota | Pembagian Tugas |
-|:---:|---|---|
-| 1. | **Muhammad Azfar Syukri (260810701100035)** | Struktur data, pembacaan file teks, pemrosesan kata, perhitungan frekuensi, sorting, dan integrasi program utama. |
-| 2. | **Cut Riska Dewi (260810701100057)** | Implementasi penyimpanan dan pembacaan file binary, fitur display, serta fitur pencarian kata (search). |
 
 ---
