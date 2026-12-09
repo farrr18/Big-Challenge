@@ -19,7 +19,7 @@ int read_integer(int *number){
     char buffer[100];
     int value;
 
-    if(fgets(buffe, sizeof(buffer), stdin) == NULL){
+    if(fgets(buffer, sizeof(buffer), stdin) == NULL){
         return 0;
     }
 
@@ -39,10 +39,10 @@ int main(void){
     int n;
     int i;
     int status;
-    iny binary_saved;
+    int binary_saved;
 
     binary_saved = 0;
-    initialize_databse(&database);
+    initialize_database(&database);
 
     printf("Masukan nama file input (txt): ");
 
@@ -60,8 +60,8 @@ int main(void){
     }
 
     if(!read_input_file(filename, &database)){
-        printf("Gagala membaca file input.\n";
-        free_database(&database));
+        printf("Gagal membaca file input.\n");
+        free_database(&database);
         return 1;
     }
 
@@ -81,7 +81,7 @@ int main(void){
         printf("====================================\n");
         printf("Pilihan anda: ");
 
-        status = ead_integer(&choice);
+        status = read_integer(&choice);
 
         if(status == 0){
             break;
@@ -95,20 +95,28 @@ int main(void){
         switch(choice){
             
             case 1 :
-                simpanBinary(&database);
-                binary_saved = 1;
-
-                printf("Proses penyimpanan binary selesai.\n");
+                if(simpanBinary(&database)){
+                    binary_saved = 1;
+                    printf("Proses penyimpanan binary berhasil.\n");
+                }
+                else {
+                    binary_saved = 0;
+                    printf("Proses penyimpanan binary gagal.\n");
+                }
                 break;
             
             case 2 :
                 if(!binary_saved){
                     printf("Menyimpan data ke file binary terlebih dahulu....\n");
-                    simpanBinary(&database);
+                    
+                    if(!simpanBinary(&database)){
+                        printf("Gagal menyimpan data binary.\n");
+                        break;
+                    }
                     binary_saved = 1;
                 }
 
-                printf("Masukan jumlah kata (1-20): ")
+                printf("Masukan jumlah kata (1-20): ");
                 status = read_integer(&n);
 
                 if(status == 0){
@@ -123,21 +131,32 @@ int main(void){
 
                 free_database(&database);
                 initialize_database(&database);
-                bacaBinary(&database);
+                
+                if(!bacaBinary(&database)){
+                    printf("Gagal membaca file binary\n");
+                    free_database(&database);
+                    initialize_database(&database);
+                    break;
+                }
 
                 tampilkanData(&database, n);
                 break;
 
             case 3 :
-                if(!binary_savaed){
+                if(!binary_saved){
                     printf("Menyimpan data ke file binary terlebih dahulu....\n");
-                    simpanBinary(&database);
+                    
+                    if(!simpanBinary(&database)){
+                        printf("Gagal menyimpan data binary\n");
+                        break;
+                    }
+
                     binary_saved = 1;
                 }
 
                 printf("Masukan kata yang ingin dicari: ");
 
-                if(fegets(word, sizeof(word), stdin) == NULL){
+                if(fgets(word, sizeof(word), stdin) == NULL){
                     free_database(&database);
                     return 0;
                 }
@@ -155,7 +174,13 @@ int main(void){
 
                 free_database(&database);
                 initialize_database(&database);
-                bacaBinary(&database);
+                
+                if(!bacaBinary(&database)){
+                    printf("Gagal membaca file binary\n");
+                    free_database(&database);
+                    initialize_database(&database);
+                    break;
+                }
 
                 tampilanHasil(&database, word);
                 break;

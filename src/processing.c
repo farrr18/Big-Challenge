@@ -7,11 +7,11 @@
 
 void initialize_database(WordDatabase *database){
     int i;
-    databse->total_unique_words = 0;
+    database->total_unique_words = 0;
 
     for (i = 0; i < 26; i++){
         database->daftar[i].alphabet = (char)('a' + i);
-        databse->daftar[i].total_words = 0;
+        database->daftar[i].word_count = 0;
         database->daftar[i].words = NULL;
     }
      
@@ -25,18 +25,18 @@ static int add_word(WordDatabase *database, const char *word){
     char *word_copy;
     Word *new_word;
 
-    alphabett_index = word[0] - 'a';
+    alphabet_index = word[0] - 'a';
 
     if (alphabet_index < 0 || alphabet_index >= 26){
         return 1;
     }
 
-    gruop = &database->daftar[alphabet_index];
+    group = &database->daftar[alphabet_index];
     
     //memeriksa apakah kata sudah ada//
-    for (i = 0; i < gruop->word_count; i++){
-        if(strcmp(gruop->word[i].word. word) == 0){
-            gruop->words[i].frequency++;
+    for (i = 0; i < group->word_count; i++){
+        if(strcmp(group->words[i].word, word) == 0){
+            group->words[i].frequency++;
             return 1;
         }
     }
@@ -52,28 +52,28 @@ static int add_word(WordDatabase *database, const char *word){
     memcpy(word_copy, word, word_length + 1);
 
     //menambahkan kapasitas array word//
-    new_word = realloc(group->words, sizeof(Word) * (size_t)(gruop->word_count + 1));
+    new_word = realloc(group->words, sizeof(Word) * (size_t)(group->word_count + 1));
 
-    if (new-words == NULL){
+    if (new_word == NULL){
         free(word_copy);
         return 0;
     }
 
-    gruop->words = new_word;
+    group->words = new_word;
 
     //menyimpan data kata baru//
-    gruop->words[gruop->word_count].word = word_copy;
-    gruop->words[gruop->word_count].length = (int)word_length;
-    gruop->words[gruop->word_count].frequency = 1;
-    gruop->word_count++;
+    group->words[group->word_count].word = word_copy;
+    group->words[group->word_count].length = (int)word_length;
+    group->words[group->word_count].frequency = 1;
+    group->word_count++;
     database->total_unique_words++;
 
     return 1;
 }
 
 void processing_line(const char *line, WordDatabase *database){
-    const char *body_start = strstr(line, "<body>");
-    const char *body_end = strstr(line, "</body>");
+    const char *body_start;
+    const char *body_end;
     ptrdiff_t body_length;
     char *body_content;
     size_t i;
@@ -81,11 +81,18 @@ void processing_line(const char *line, WordDatabase *database){
     char *token;
     size_t token_length;
 
-    if (body_start == NULL || body_end == NULL){
+    if(line == NULL || database == NULL){
         return;
     }
 
-    if (body_end < body_start){
+    body_start = strstr(line, "<body>");
+    body_end = strstr(line, "</body>");
+
+    if(body_start == NULL || body_end == NULL){
+        return;
+    }
+
+    if(body_end < body_start){
         return;
     }
 
@@ -103,7 +110,7 @@ void processing_line(const char *line, WordDatabase *database){
     }
 
     memcpy(body_content, body_start, (size_t)body_length);
-    body_content[body_lenngth] = '\0';
+    body_content[(size_t)body_length] = '\0';
 
     for(i = 0; body_content[i] != '\0'; i++){
         character = (unsigned char)body_content[i];
@@ -118,7 +125,7 @@ void processing_line(const char *line, WordDatabase *database){
 
     token = strtok(body_content, " \t\r\n");
 
-    while (token 1 != NULL){
+    while (token != NULL){
         token_length = strlen(token);
 
         if(token_length >= 4){

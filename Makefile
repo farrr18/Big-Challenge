@@ -1,9 +1,9 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c89 -Iinclude
+CFLAGS = -Wall -Wextra -std=c99 -Iinclude
 TARGET = BigChallenge.exe
-SCR_DIR = src
+SRC_DIR = src
 BUILD_DIR = build
-SOURCE = $(wildcard $(SRC_DIR)/*.c)
+SOURCES = $(wildcard $(SRC_DIR)/*.c)
 OBJECTS = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SOURCES))
 
 all: $(TARGET)
@@ -12,7 +12,7 @@ $(TARGET): $(OBJECTS)
 	$(CC) $(OBJECTS) -o $(TARGET)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
-	if not exist $(BULD_DIR) mkdir $(BUILD_DIR)
+	if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
