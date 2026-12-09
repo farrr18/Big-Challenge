@@ -75,7 +75,9 @@ Display / Search
 Big-Challenge/
 │
 ├── data/
-│   └── Data-25K.txt
+│   ├── Data-25K.txt
+│   ├── Data-Kecil.txt
+│   └── data.bin (dibuat otomatis saat program berjalan)
 │
 ├── include/
 │   ├── data.h
@@ -95,9 +97,8 @@ Big-Challenge/
 │   ├── display.c
 │   └── search.c
 │
-├── build/
-├── Makefile
 ├── .gitignore
+├── Makefile
 └── README.md
 ```
 
@@ -108,8 +109,8 @@ Big-Challenge/
 Pastikan perangkat sudah memiliki:
 
 - GCC Compiler
-- MinGW (untuk Windows)
-- GNU Make / MinGW Make
+- GNU Make (Linux)
+- MinGW dan MinGW Make (Windows)
 - Git (opsional, untuk mengelola repository)
 
 ### Compile the Program
@@ -128,24 +129,38 @@ cd Big-Challenge
 
 Compile program menggunakan Makefile:
 
+**Windows (MinGW)**
 ```bash
 mingw32-make
 ```
+**Linux**
+```bash
+make
+```
 
-Jika proses kompilasi berhasil, file executable `BigChallenge.exe` akan dibuat.
+Jika proses kompilasi berhasil, file executable akan dibuat:
+- Windows: `BigChallenge.exe`
+- Linux: `BigChallenge`
 
 ### Run the Program
 
 Jalankan program melalui terminal:
 
+**Windows (MinGW)**
 ```powershell
 .\BigChallenge.exe
 ```
+**Linux**
+```powershell
+./BigChallenge
+```
+
 
 Masukkan lokasi file input ketika diminta:
 
 ```text
-data/Data-25K.txt
+data/Data-25K.txt (Data yang besarnya)
+data/Data-Kecil (Data yang kecilnya)
 ```
 
 ## Main Menu
@@ -165,18 +180,5 @@ Hasil pengurutan menggunakan aturan:
 1. Frekuensi terbesar ditampilkan lebih dahulu.
 2. Jika frekuensinya sama, kata yang lebih panjang didahulukan.
 3. Jika frekuensi dan panjang sama, kata dengan urutan alfabet lebih kecil didahulukan.
-
-## Built With
-
-Teknologi dan konsep yang digunakan dalam proyek ini:
-
-- **C Programming Language**
-- Standard C Library
-- `stdio.h` — File handling dan input/output.
-- `stdlib.h` — Dynamic memory allocation.
-- `string.h` — String processing dan tokenization.
-- `ctype.h` — Character processing.
-- `Makefile` — Build automation.
-- Git & GitHub — Version control dan kolaborasi.
 
 ---
