@@ -171,12 +171,12 @@ Teknologi dan konsep yang digunakan dalam proyek ini:
 - Git & GitHub — Version control dan kolaborasi.
 
 ## The Team
-1. Muhammad Azfar Syukri (260810701100035)
-2. Cut Riska Dewi (260810701100057)
 
-Project Big Challenge  
-Pemrograman  
-Universitas Syiah Kuala  
-Semester Ganjil 2026/2027
+Proyek ini dikerjakan bersama dengan pembagian tugas sebagai berikut:
+
+| No. | Nama Anggota | Pembagian Tugas |
+|:---:|---|---|
+| 1. | **Muhammad Azfar Syukri (260810701100035)** | Struktur data, pembacaan file teks, pemrosesan kata, perhitungan frekuensi, sorting, dan integrasi program utama. |
+| 2. | **Cut Riska Dewi (260810701100057)** | Implementasi penyimpanan dan pembacaan file binary, fitur display, serta fitur pencarian kata (search). |
 
 ---
