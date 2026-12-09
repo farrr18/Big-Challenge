@@ -11,7 +11,7 @@ int simpanBinary(const WordDatabase *database){
     }
 
     FILE *file;
-    file = fopen("data.bin", "wb");
+    file = fopen("data/data.bin", "wb");
     if (file == NULL) {
         printf("FILE GAGAL DIBUKA!\n");
         return 0;
@@ -84,7 +84,7 @@ int bacaBinary(WordDatabase *database) {
     }
 
     FILE *file;
-    file = fopen("data.bin", "rb");
+    file = fopen("data/data.bin", "rb");
     if (file == NULL) {
         printf("FILE GAGAL DIBUKA!\n");
         return 0;
